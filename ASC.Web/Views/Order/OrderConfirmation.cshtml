@@ -1,0 +1,74 @@
+﻿@model ASC.Model.Models.Order
+
+@{
+    ViewData["Title"] = "Xác nhận đơn hàng";
+    var orderItems = ViewBag.OrderItems as IEnumerable<ASC.Model.Models.OrderItem>;
+}
+
+<div class="container mt-4">
+    <div class="alert alert-success text-center">
+        <i class="bi bi-check-circle-fill fs-1"></i>
+        <h4>Đặt hàng thành công!</h4>
+        <p>Cảm ơn bạn đã mua hàng. Mã đơn hàng: <strong>@Model.OrderNumber</strong></p>
+        <p>Chúng tôi sẽ liên hệ với bạn sớm nhất để xác nhận đơn hàng.</p>
+    </div>
+
+    <div class="card mt-4">
+        <div class="card-header bg-dark text-white">
+            <i class="bi bi-receipt"></i> Chi tiết đơn hàng
+        </div>
+        <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <p><strong>Ngày đặt:</strong> @Model.OrderDate.ToString("dd/MM/yyyy HH:mm")</p>
+                    <p><strong>Trạng thái:</strong> @Model.OrderStatus</p>
+                    <p><strong>Thanh toán:</strong> @Model.PaymentMethod - @Model.PaymentStatus</p>
+                </div>
+                <div class="col-md-6">
+                    <p><strong>Địa chỉ giao hàng:</strong> @Model.ShippingAddress</p>
+                    <p><strong>SĐT:</strong> @Model.PhoneNumber</p>
+                    <p><strong>Email:</strong> @Model.Email</p>
+                </div>
+            </div>
+            <table class="table table-bordered">
+                <thead class="table-light">
+                    <tr>
+                        <th>Sản phẩm</th>
+                        <th class="text-center">Số lượng</th>
+                        <th class="text-end">Đơn giá</th>
+                        <th class="text-end">Thành tiền</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in orderItems)
+                    {
+                        <tr>
+                            <td>@item.Product?.Name</td>
+                            <td class="text-center">@item.Quantity</td>
+                            <td class="text-end">@item.UnitPrice.ToString("N0")₫</td>
+                            <td class="text-end">@item.TotalPrice.ToString("N0")₫</td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3" class="text-end">Tạm tính:</td>
+                        <td class="text-end">@Model.SubTotal.ToString("N0")₫</td>
+                    </tr>
+                    <tr>
+                        <td colspan="3" class="text-end">Phí vận chuyển:</td>
+                        <td class="text-end">@Model.ShippingFee.ToString("N0")₫</td>
+                    </tr>
+                    <tr>
+                        <td colspan="3" class="text-end fw-bold">Tổng cộng:</td>
+                        <td class="text-end fw-bold text-primary">@Model.TotalAmount.ToString("N0")₫</td>
+                    </tr>
+                </tfoot>
+            </table>
+            <div class="text-center mt-3">
+                <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Tiếp tục mua sắm</a>
+                <a asp-action="MyOrders" class="btn btn-secondary">Xem lịch sử đơn hàng</a>
+            </div>
+        </div>
+    </div>
+</div>
